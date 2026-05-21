@@ -1,0 +1,57 @@
+REPORTE DE INTEGRIDAD DE DATOS
+=================================
+Fecha de generacion: 21/05/2026
+
+Total de registros: 14
+Registros validos: 3
+Advertencias: 4
+Errores: 7
+Porcentaje de integridad: 21%
+
+Hallazgos principales:
+
+--- ARCHIVO: data/produccion_base.csv ---
+
+- [OK]      Fila 1 | leche, 2026-05-11, 15 litros, Ana          | Sin observaciones
+- [OK]      Fila 2 | maiz, 2026-05-12, 30 kilos, Pedro          | Sin observaciones
+- [ERROR]   Fila 3 | cafe, 2026-05-13, -5 kilos, Luisa          | Cantidad negativa
+- [ERROR]   Fila 4 | yuca, 2026-05-14, (vacio) kilos, Carlos    | Cantidad vacia
+- [ERROR]   Fila 5 | leche, 2026-05-15, abc litros, Ana         | Cantidad no numerica
+- [ERROR]   Fila 6 | leche, 2026-05-15, 18 kilos, Ana           | Unidad incoherente: 'kilos' no es valida para 'leche'
+- [WARNING] Fila 7 | huevos, 2026-05-16, 0 unidades, (vacio)    | Produccion en cero + Responsable no asignado + Registro duplicado
+- [WARNING] Fila 8 | huevos, 2026-05-16, 0 unidades, (vacio)    | Produccion en cero + Responsable no asignado + Registro duplicado
+- [OK]      Fila 9 | maiz, 2026-05-17, 99999 kilos, Pedro       | Sin observaciones (cantidad alta pero numerica y positiva)
+
+--- ARCHIVO: data/inventario_base.json ---
+
+- [OK]      id 1 | Concentrado, 12 bultos, disponible           | Sin observaciones
+- [ERROR]   id 2 | Vacunas, -3 unidades, disponible             | Cantidad de inventario negativa
+- [WARNING] id 3 | Abono organico, 0 kilos, agotado             | Stock en cero
+- [ERROR]   id 4 | (vacio), "cinco" unidades, revisar           | Producto de inventario vacio + Cantidad de inventario no numerica
+- [ERROR]   id 5 | Semilla de maiz, 8 bolsas, pendiente         | Estado no reconocido: 'pendiente'
+
+--- ARCHIVO: data/datos_con_errores.csv (referencia) ---
+
+- [ERROR]   Fila 1 | leche, (sin fecha), 12 litros, Maria       | Fecha vacia
+- [ERROR]   Fila 2 | cafe, 2026-05-18, 20 litros, Jose          | Unidad incoherente: 'litros' no es valida para 'cafe'
+- [ERROR]   Fila 3 | yuca, 2026-05-19, -3 bultos, Lina          | Cantidad negativa
+- [ERROR]   Fila 4 | (vacio), 2026-05-20, 7 kilos, Sofia        | Producto vacio
+- [ERROR]   Fila 5 | maiz, 2026-05-21, "veinte" kilos, Camilo   | Cantidad no numerica
+
+Conclusion tecnica:
+Los datos presentan problemas criticos de integridad (21%). El 50% de los registros contienen
+errores que deben corregirse antes de usar esta informacion en decisiones operativas.
+Se recomienda revisar los campos vacios, cantidades negativas y unidades incoherentes
+identificados en este reporte. Ademas, se deben eliminar los registros duplicados de huevos
+del 2026-05-16 y asignar responsable a todos los registros de produccion.
+
+Acciones correctivas recomendadas:
+1. Corregir cantidad negativa de cafe (fila 3) con el valor real de produccion.
+2. Completar cantidad vacia de yuca (fila 4).
+3. Reemplazar "abc" en leche (fila 5) con el valor numerico correcto.
+4. Cambiar unidad de leche (fila 6) de "kilos" a "litros".
+5. Eliminar uno de los dos registros duplicados de huevos (filas 7-8).
+6. Corregir cantidad negativa de Vacunas en inventario (id 2).
+7. Asignar nombre al producto vacio en inventario (id 4).
+8. Reemplazar "cinco" por 5 en inventario (id 4).
+9. Cambiar estado "pendiente" de Semilla de maiz a un valor valido (id 5).
